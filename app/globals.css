@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/container-queries";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-brand-primary: #0047ab;
+  --color-brand-sand: #f5f5dc;
+  --color-brand-ink: #333333;
+  --color-brand-accent: #6b8e23;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-image:
+      radial-gradient(
+        circle at top right,
+        rgba(0, 71, 171, 0.18),
+        transparent 32%
+      ),
+      linear-gradient(180deg, #20262a 0%, #181d20 100%);
+  }
+}
+
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  img[loading="lazy"] {
+    clip-path: inset(0.6px);
+  }
+}
+
+html {
+  background-color: var(--color-brand-sand);
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(
+      circle at top right,
+      rgba(0, 71, 171, 0.12),
+      transparent 32%
+    ),
+    linear-gradient(180deg, #fbfaf1 0%, #f5f5dc 100%);
+}
+
+a,
+input,
+button {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-sand dark:focus-visible:ring-brand-accent/50 dark:focus-visible:ring-offset-[#20262a];
+}
+
+.bg-blue-600 {
+  background-color: var(--color-brand-primary) !important;
+}
+
+.text-blue-600 {
+  color: var(--color-brand-primary) !important;
+}
+
+.ring-blue-600,
+.hover\:ring-blue-600:hover {
+  --tw-ring-color: var(--color-brand-primary) !important;
+}
